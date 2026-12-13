@@ -80,19 +80,25 @@ class Manifest {
             .map((m) => ManagedMapping(m['from'] as String, m['to'] as String))
             .toList(),
         rendered: (data['rendered'] as List)
-            .map((r) =>
-                RenderedMapping(r['template'] as String, r['to'] as String))
+            .map(
+              (r) =>
+                  RenderedMapping(r['template'] as String, r['to'] as String),
+            )
             .toList(),
         externalSkills: (data['externalSkills'] as List)
-            .map((e) => ExternalSkill(
-                  e['source'] as String,
-                  e['ref'] as String,
-                  List<String>.from(e['skills'] as List),
-                ))
+            .map(
+              (e) => ExternalSkill(
+                e['source'] as String,
+                e['ref'] as String,
+                List<String>.from(e['skills'] as List),
+              ),
+            )
             .toList(),
         skillsLintPackage: SkillsLintPackage(
           (data['skillsLintPackage'] as Map)['agent'] as String,
-          List<String>.from((data['skillsLintPackage'] as Map)['skills'] as List),
+          List<String>.from(
+            (data['skillsLintPackage'] as Map)['skills'] as List,
+          ),
         ),
       );
     }

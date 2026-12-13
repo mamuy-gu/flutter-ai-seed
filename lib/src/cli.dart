@@ -106,7 +106,11 @@ class _UpdateCommand extends Command<int> {
   _UpdateCommand(this.root, this.manifest, {required this.dryRun}) {
     argParser
       ..addOption('project', abbr: 'p', help: 'Target project directory.')
-      ..addFlag('force', abbr: 'f', help: 'Overwrite drifted or conflicting files.');
+      ..addFlag(
+        'force',
+        abbr: 'f',
+        help: 'Overwrite drifted or conflicting files.',
+      );
   }
 
   final Directory root;
@@ -183,11 +187,15 @@ void _printExternalCommands(Preset preset) {
     'External skills are not copied; install them with the skills CLI:',
   ];
   for (final ext in preset.externalSkills) {
-    lines.add('  npx --yes skills add ${ext.source}@${ext.ref} '
-        '--skill ${ext.skills.join(' --skill ')}');
+    lines.add(
+      '  npx --yes skills add ${ext.source}@${ext.ref} '
+      '--skill ${ext.skills.join(' --skill ')}',
+    );
   }
-  lines.add('  npx --yes skills add package:skills_lint --agent '
-      '${preset.skillsLintPackage.agent} --skill '
-      '${preset.skillsLintPackage.skills.join(' --skill ')}');
+  lines.add(
+    '  npx --yes skills add package:skills_lint --agent '
+    '${preset.skillsLintPackage.agent} --skill '
+    '${preset.skillsLintPackage.skills.join(' --skill ')}',
+  );
   stdout.writeln(lines.join('\n'));
 }

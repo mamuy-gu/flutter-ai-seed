@@ -41,7 +41,9 @@ class Installer {
       File('${project.path}${Platform.pathSeparator}${_native(posixPath)}');
 
   Lockfile? loadLock() {
-    final file = File('${project.path}${Platform.pathSeparator}ai-seed.lock.json');
+    final file = File(
+      '${project.path}${Platform.pathSeparator}ai-seed.lock.json',
+    );
     return file.existsSync() ? Lockfile.load(file) : null;
   }
 
@@ -52,16 +54,17 @@ class Installer {
     for (final name in preset.skills) {
       final dir = resourceDir(root, '${preset.skillsDir}/$name');
       for (final rel in listTree(dir)) {
-        files['.agents/skills/$name/$rel'] =
-            resourceFile(root, '${preset.skillsDir}/$name/$rel').readAsBytesSync();
+        files['.agents/skills/$name/$rel'] = resourceFile(
+          root,
+          '${preset.skillsDir}/$name/$rel',
+        ).readAsBytesSync();
       }
     }
     for (final mapping in preset.managed) {
       files[mapping.to] = resourceFile(root, mapping.from).readAsBytesSync();
     }
     for (final mapping in preset.rendered) {
-      final template =
-          resourceFile(root, mapping.template).readAsStringSync();
+      final template = resourceFile(root, mapping.template).readAsStringSync();
       final rendered = renderTemplate(template, answers);
       final unresolved = unresolvedPlaceholders(rendered);
       if (unresolved.isNotEmpty) {
@@ -156,7 +159,9 @@ class Installer {
         answers: answers,
         files: newFileHashes,
       );
-      lock.save(File('${project.path}${Platform.pathSeparator}ai-seed.lock.json'));
+      lock.save(
+        File('${project.path}${Platform.pathSeparator}ai-seed.lock.json'),
+      );
     }
 
     return report;

@@ -24,10 +24,12 @@ class Lockfile {
       seed: json['seed'] as String,
       version: json['version'] as String,
       preset: json['preset'] as String,
-      answers: (json['answers'] as Map<String, dynamic>)
-          .map((k, v) => MapEntry(k, v.toString())),
-      files: (json['files'] as Map<String, dynamic>)
-          .map((k, v) => MapEntry(k, v.toString())),
+      answers: (json['answers'] as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v.toString()),
+      ),
+      files: (json['files'] as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v.toString()),
+      ),
     );
   }
 
