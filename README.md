@@ -149,7 +149,7 @@ without re-asking.
 Re-activate the newer ref:
 
 ```sh
-dart pub global activate --source git --ref v1.1.0 https://github.com/mamuy-gu/flutter-ai-seed.git
+dart pub global activate --source git --ref v1.2.0 https://github.com/mamuy-gu/flutter-ai-seed.git
 flutter_ai_seed update --project /path/to/project
 ```
 
