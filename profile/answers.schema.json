@@ -1,11 +1,8 @@
 {
   "fields": [
-    { "key": "SDK_MANAGER", "prompt": "SDK manager (e.g. FVM)", "default": "FVM" },
     { "key": "FRAMEWORK", "prompt": "Framework", "default": "Flutter" },
     { "key": "VERSION", "prompt": "Framework version (e.g. 3.50.2)", "required": true },
-    { "key": "SDK_CONFIG", "prompt": "SDK pin config file", "default": "`.fvmrc`" },
-    { "key": "SDK_COMMAND", "prompt": "SDK command prefix", "default": "`fvm flutter ...` / `fvm dart ...`" },
-    { "key": "SDK_BINARY", "prompt": "Global binaries to avoid", "default": "`flutter`/`dart`" },
+    { "key": "SDK_TOOLCHAIN", "prompt": "SDK toolchain note (e.g. FVM, Puro; empty for a plain SDK)", "default": "" },
     { "key": "PLATFORMS", "prompt": "Platforms (e.g. Android, iOS, Web)", "required": true },
     { "key": "STATE_MANAGEMENT", "prompt": "State management (e.g. `flutter_bloc`)", "required": true },
     { "key": "STATE_DETAILS", "prompt": "State details / invariants", "default": " " },

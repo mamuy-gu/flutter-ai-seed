@@ -2,8 +2,7 @@
 
 ## Project profile
 
-- SDK: {{SDK_MANAGER}} with {{FRAMEWORK}} {{VERSION}} ({{SDK_CONFIG}}); run every
-  command through {{SDK_COMMAND}}, never a global {{SDK_BINARY}}.
+- SDK: {{FRAMEWORK}} {{VERSION}}{{SDK_TOOLCHAIN}}.
 - Platforms: {{PLATFORMS}}.
 - State: {{STATE_MANAGEMENT}}.{{STATE_DETAILS}}
 - UI: {{UI_SYSTEM}}; user-facing text is {{UI_LANGUAGE}}.

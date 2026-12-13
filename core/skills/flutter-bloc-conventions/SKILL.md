@@ -73,7 +73,7 @@ lints: `dart analyze` and `flutter analyze` ignore them. The `bloc` CLI from
 project's existing lint set in place:
 
 ```bash
-fvm dart pub add dev:bloc_lint dev:bloc_tools
+dart pub add dev:bloc_lint dev:bloc_tools
 ```
 
 Add the recommended rules to `analysis_options.yaml`; the `bloc:` key is read by
@@ -86,7 +86,7 @@ include: package:bloc_lint/recommended.yaml
 Run it, and wire the same command into CI next to the analyzer:
 
 ```bash
-fvm dart run bloc_tools:bloc lint .
+dart run bloc_tools:bloc lint .
 ```
 
 Recommended rules: `avoid_flutter_imports`, `avoid_public_bloc_methods`,

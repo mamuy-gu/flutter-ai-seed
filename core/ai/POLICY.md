@@ -8,7 +8,7 @@ portable rules live in skills, project bindings live in `AGENTS.md`.
 
 | Kind of rule | Home | Test |
 | --- | --- | --- |
-| Enforced by a tool | Configs: `.fvmrc`, `analysis_options.yaml`, `skills_lint.yaml`, `.github/workflows/` | Can a command fail the build when the rule is broken? |
+| Enforced by a tool | Configs: `analysis_options.yaml`, `skills_lint.yaml`, `.github/workflows/` | Can a command fail the build when the rule is broken? |
 | Applies to every session and is short | "Project profile" block in `AGENTS.md` | Must the agent know it before choosing a task? |
 | Applies only to a task | `SKILL.md` under `.agents/skills/` | Would it be noise in unrelated sessions? |
 
@@ -21,7 +21,6 @@ or a config, but it must not restate its content.
 
 The enforceable truth:
 
-- `.fvmrc` — pinned Flutter SDK.
 - `analysis_options.yaml` — formatter width, analyzer errors and lints.
 - `skills_lint.yaml` and `test/skills_lint_test.dart` — skill validation.
 - `.github/workflows/deploy.yml` — the CI gate and the web deploy.
@@ -92,6 +91,7 @@ and update the projects, so there is one source of truth.
 
 - The same rule appears in `AGENTS.md`, a skill, and a config.
 - A skill is named after the project or a library.
-- A skill contains `fvm`, a repository path, or the UI language.
+- A skill contains an SDK-manager command (e.g. `fvm`), a repository path, or
+  the UI language.
 - `AGENTS.md` grows because a procedure was added instead of a skill.
 - An installed skill is edited in place.

@@ -52,6 +52,91 @@ overwrites them.
 | `flutter_ai_seed plan` | Dry-run of `update`: print what would change. |
 | `flutter_ai_seed --version` | Print the seed version. |
 
+## Answers file
+
+`init` renders `AGENTS.md` from `profile/AGENTS.template.md` and needs one value
+per `{{KEY}}` placeholder. Pass them non-interactively with `--answers`
+(`-a`); without the flag the CLI prompts for each field. `--yes` requires
+`--answers` and never prompts.
+
+The file is a flat JSON object: keys are placeholder names, values are strings.
+
+```json
+{
+  "FRAMEWORK": "Flutter",
+  "VERSION": "3.50.2",
+  "SDK_TOOLCHAIN": "",
+  "PLATFORMS": "Android, iOS, Web"
+}
+```
+
+Rules:
+
+- `VERSION` also fills `flutter-version` in the CI workflow; `EXTRA_CI_STEPS`
+  is injected into the workflow after the analyze step.
+- A field with a default may be omitted; a missing required field is an error.
+- Multiline fields are ordinary JSON strings with `\n`; in interactive mode
+  they read lines until a blank one.
+- Unknown keys are ignored, so one file can serve several presets.
+
+| Key | Meaning | Required | Default |
+| --- | --- | --- | --- |
+| `FRAMEWORK` | Framework name | no | `Flutter` |
+| `VERSION` | Framework version, also used by CI | yes | - |
+| `SDK_TOOLCHAIN` | Note appended to the SDK line, e.g. a version manager the project uses on its own; leave empty for a plain SDK | no | `""` |
+| `PLATFORMS` | Target platforms | yes | - |
+| `STATE_MANAGEMENT` | State management library | yes | - |
+| `STATE_DETAILS` | Extra sentence after the state entry | no | `" "` |
+| `UI_SYSTEM` | UI system and theme | yes | - |
+| `UI_LANGUAGE` | User-facing language | yes | - |
+| `TEST_STACK` | Test packages and style | yes | - |
+| `TEST_COMMAND` | Test command | yes | - |
+| `CI` | CI target | yes | - |
+| `CI_FILE` | Workflow file path | no | `.github/workflows/deploy.yml` |
+| `CI_STEPS` | CI step summary | yes | - |
+| `LINT_CONFIG` | Analyzer/formatter config | no | `analysis_options.yaml` |
+| `EXTRA_LINTERS` | Extra linters | no | `bloc_lint` |
+| `EXTRA_LINTERS_PURPOSE` | What the extra linters check | no | `state rules` |
+| `LINT_COMMAND` | Command for the extra linters | yes | - |
+| `CODE_GENERATION` | Code generation setup | yes | - |
+| `CHECK_COMMANDS` | Checks after a code change (multiline) | yes | - |
+| `PROJECT_STRUCTURE` | Directory map (multiline) | yes | - |
+| `DART_STYLE_SKILLS` | Dart style skills | no | `dart-code-style`, `dart-dot-shorthands`, `dart-class-member-order`, `dart-modern-features` |
+| `STATE_SKILLS` | State management skills | yes | - |
+| `UI_REFERENCE_SKILL` | UI reference skill | no | `material-3` |
+| `SOURCE_DIR` | App source directory | no | `lib` |
+| `SKILLS_REFRESH_COMMANDS` | Skills refresh/validation commands (multiline) | yes | - |
+| `MCP_SERVERS` | MCP servers available to the agent (multiline) | yes | - |
+| `EXTRA_CI_STEPS` | Extra workflow steps, YAML (multiline) | no | `""` |
+
+`profile/answers.schema.json` is the canonical field list: it holds the prompts
+and defaults used by the interactive mode. A complete example:
+
+```json
+{
+  "FRAMEWORK": "Flutter",
+  "VERSION": "3.50.2",
+  "SDK_TOOLCHAIN": "",
+  "PLATFORMS": "Android, iOS, Web",
+  "STATE_MANAGEMENT": "`flutter_bloc`",
+  "STATE_DETAILS": " `main.dart` creates the BLoC; there is no manual start or stop action.",
+  "UI_SYSTEM": "Material 3, dark theme",
+  "UI_LANGUAGE": "Russian",
+  "TEST_STACK": "`flutter_test`, `bloc_test`, hand-written fakes",
+  "TEST_COMMAND": "`flutter test`",
+  "CI": "GitHub Actions to GitHub Pages",
+  "CI_STEPS": "format, analyze, bloc lint, test, build web, deploy",
+  "LINT_COMMAND": "`dart run bloc_tools:bloc lint .`",
+  "CODE_GENERATION": "none; `build_runner`/`freezed` are not part of the project",
+  "CHECK_COMMANDS": "`dart format --output=none --set-exit-if-changed lib test`,\n  `flutter analyze`, `dart run bloc_tools:bloc lint .`, `flutter test`",
+  "PROJECT_STRUCTURE": "- `lib/core/` - shared layers: `theme/`, `ui/`.\n- `lib/features/<feature>/` - `data/`, `domain/`, `presentation/`.\n- `test/` mirrors `lib/`.",
+  "STATE_SKILLS": "`flutter-bloc-conventions`, `flutter-bloc-architecture`,\n  `flutter-bloc-ui-performance`",
+  "SKILLS_REFRESH_COMMANDS": "`npx --yes skills update`,\n  `dart run skills_lint`",
+  "MCP_SERVERS": "`dart` (`dart mcp-server`): analysis, runtime errors, hot reload, pub, tests.",
+  "EXTRA_CI_STEPS": "      - name: Bloc lint\n        run: dart run bloc_tools:bloc lint ."
+}
+```
+
 ## Lockfile
 
 `init` writes `ai-seed.lock.json` in the project: the seed version, your
@@ -64,7 +149,7 @@ without re-asking.
 Re-activate the newer ref:
 
 ```sh
-dart pub global activate --source git --ref v1.0.0 https://github.com/mamuy-gu/flutter-ai-seed.git
+dart pub global activate --source git --ref v1.1.0 https://github.com/mamuy-gu/flutter-ai-seed.git
 flutter_ai_seed update --project /path/to/project
 ```
 
@@ -75,8 +160,13 @@ core/skills/        portable SKILL.md files (14)
 core/ai/            POLICY.md, SKILL-CATALOG.md
 profile/            AGENTS.template.md, answers.schema.json
 configs/flutter/    analysis_options.yaml, skills_lint.yaml,
-                    skills_lint_test.dart, deploy.yml, fvmrc.template
+                    skills_lint_test.dart, deploy.yml
 seed.json           manifest: skills, managed/rendered files, external skills
 lib/src/            installer implementation
 bin/                CLI entry point
 ```
+
+## License
+
+MIT, see `LICENSE`.
+
