@@ -164,7 +164,33 @@ configs/flutter/    analysis_options.yaml, skills_lint.yaml,
 seed.json           manifest: skills, managed/rendered files, external skills
 lib/src/            installer implementation
 bin/                CLI entry point
+test/               unit, installer, integrity and end-to-end CLI tests
 ```
+
+## Development
+
+The package requires the Dart SDK version declared in `pubspec.yaml`
+(currently Dart 3.14+).
+
+```sh
+dart pub get
+dart format --output=none --set-exit-if-changed lib test bin
+dart analyze
+dart test
+```
+
+Coverage:
+
+```sh
+dart test --coverage=coverage
+dart run coverage:format_coverage --lcov \
+  --in=coverage --out=coverage/lcov.info \
+  --packages=.dart_tool/package_config.json --report-on=lib
+```
+
+`dart test` covers the library units, the CLI end-to-end through
+`bin/flutter_ai_seed.dart`, and the consistency of `seed.json`, the templates
+and the answers schema. CI runs the same checks on every push and pull request.
 
 ## License
 
