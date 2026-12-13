@@ -1,0 +1,3 @@
+skills_lint:
+  directories:
+    - path: ".agents/skills"

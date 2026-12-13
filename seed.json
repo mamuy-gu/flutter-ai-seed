@@ -1,0 +1,102 @@
+{
+  "name": "flutter-ai-seed",
+  "version": "1.0.0",
+  "presets": {
+    "flutter": {
+      "profileTemplate": "profile/AGENTS.template.md",
+      "answersSchema": "profile/answers.schema.json",
+      "skillsDir": "core/skills",
+      "skills": [
+        "ai-context-maintenance",
+        "dart-class-member-order",
+        "dart-code-style",
+        "dart-copy-with-nullable",
+        "dart-dot-shorthands",
+        "dart-private-named-parameters",
+        "flutter-bloc-architecture",
+        "flutter-bloc-conventions",
+        "flutter-bloc-ui-performance",
+        "flutter-build-and-ci",
+        "flutter-hot-reload",
+        "flutter-layout-spacing",
+        "flutter-testing",
+        "flutter-theming-and-ui"
+      ],
+      "managed": [
+        { "from": "core/ai/POLICY.md", "to": "docs/ai/POLICY.md" },
+        { "from": "core/ai/SKILL-CATALOG.md", "to": "docs/ai/SKILL-CATALOG.md" },
+        { "from": "configs/flutter/analysis_options.yaml", "to": "analysis_options.yaml" },
+        { "from": "configs/flutter/skills_lint.yaml", "to": "skills_lint.yaml" },
+        { "from": "configs/flutter/skills_lint_test.dart", "to": "test/skills_lint_test.dart" }
+      ],
+      "rendered": [
+        { "template": "profile/AGENTS.template.md", "to": "AGENTS.md" },
+        { "template": "configs/flutter/fvmrc.template", "to": ".fvmrc" },
+        { "template": "configs/flutter/deploy.yml", "to": ".github/workflows/deploy.yml" }
+      ],
+      "externalSkills": [
+        {
+          "source": "dart-lang/skills",
+          "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+          "skills": [
+            "dart-add-unit-test",
+            "dart-build-cli-app",
+            "dart-collect-coverage",
+            "dart-fix-runtime-errors",
+            "dart-generate-test-mocks",
+            "dart-migrate-to-checks-package",
+            "dart-resolve-package-conflicts",
+            "dart-run-static-analysis",
+            "dart-setup-ffi-assets",
+            "dart-use-doc-examples",
+            "dart-use-ffigen",
+            "dart-use-path-package",
+            "dart-use-pattern-matching",
+            "dart-use-primary-constructors",
+            "dart-write-documentation"
+          ]
+        },
+        {
+          "source": "kevmoo/dash_skills",
+          "ref": "3b788be08fcd98d64d7cdd5ee56e030e3093cc1d",
+          "skills": ["dart-modern-features"]
+        },
+        {
+          "source": "evanca/flutter-ai-rules",
+          "ref": "cd3a416156c446aa56fb086748afe1414fca4080",
+          "skills": ["effective-dart"]
+        },
+        {
+          "source": "flutter/agent-plugins",
+          "ref": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+          "skills": [
+            "flutter-add-integration-test",
+            "flutter-add-widget-preview",
+            "flutter-add-widget-test",
+            "flutter-apply-architecture-best-practices",
+            "flutter-build-responsive-layout",
+            "flutter-fix-layout-issues",
+            "flutter-implement-json-serialization",
+            "flutter-setup-declarative-routing",
+            "flutter-setup-localization",
+            "flutter-use-http-package"
+          ]
+        },
+        {
+          "source": "hamen/material-3-skill",
+          "ref": "14385f2bf3804d8779f8b4db2604211f1e70b4c1",
+          "skills": ["material-3"]
+        },
+        {
+          "source": "DietrichGebert/ponytail",
+          "ref": "14f133a35df6c6e629faaec19135c0aa79d05665",
+          "skills": ["ponytail"]
+        }
+      ],
+      "skillsLintPackage": {
+        "agent": "generic",
+        "skills": ["skills-lint-setup", "skills-lint-validation"]
+      }
+    }
+  }
+}

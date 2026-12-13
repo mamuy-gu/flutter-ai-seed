@@ -1,0 +1,13 @@
+name: flutter_ai_seed
+description: >-
+  Reusable Flutter AI setup (portable skills, project profile, lints, CI) with
+  an idempotent installer and updater.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+
+dependencies:
+  args: ^2.6.0
+  crypto: ^3.0.6
